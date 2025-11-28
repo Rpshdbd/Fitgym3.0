@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FITGYM — Gestão de Academia</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ========================================
+        LOGIN DO GESTOR - NOVO DESIGN
+======================================== -->
+<div id="loginPage">
+  <div class="login-container">
+    <div class="login-card">
+      <div class="brand" style="justify-content: center; margin-bottom: 30px;">
+      
+        <div>
+          <h1 style="margin-bottom: 0;">FITGYM</h1>
+          <div class="muted" style="font-size:12px">Força. Rotina. Resultado.</div>
+        </div>
+      </div>
+
+      <p class="muted" style="margin-bottom: 25px;">Acesso do Gestor</p>
+
+      <input id="login-email" type="email" placeholder="E-mail" />
+      <input id="login-senha" type="password" placeholder="Senha" maxlength="6" />
+
+      <button onclick="loginGestor()" class="btn" style="width: 100%;">Entrar</button>
+
+      <p class="muted" style="margin-top:20px;">
+        Não possui conta?
+        <a href="#" onclick="openRegisterGestor()" style="color: var(--accent);">Cadastrar gestor</a>
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- ========================================
+        CADASTRO DO GESTOR - NOVO DESIGN
+======================================== -->
+<div id="registerGestorPage" style="display:none;">
+  <div class="login-container">
+    <div class="login-card">
+      <div class="brand" style="justify-content: center; margin-bottom: 30px;">
+        <div class="logo">FG</div>
+        <div>
+          <h1 style="margin-bottom: 0;">FITGYM</h1>
+          <div class="muted" style="font-size:12px">Novo Gestor</div>
+        </div>
+      </div>
+
+      <input id="gestor-nome" placeholder="Nome completo" />
+      <input id="gestor-email" placeholder="E-mail" type="email" />
+      <input id="gestor-senha" placeholder="Senha (6 dígitos)" maxlength="6" />
+
+      <button onclick="registerGestor()" class="btn" style="width: 100%;">Cadastrar</button>
+
+      <p class="muted" style="margin-top:20px;">
+        Já tem conta?
+        <a href="#" onclick="backToLogin()" style="color: var(--accent);">Voltar ao login</a>
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- ========================================
+        APLICAÇÃO PRINCIPAL - NOVO DESIGN
+======================================== -->
+<div id="app" class="app" style="display:none;">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="logo">FG</div>
+      <div>
+        <h1>FITGYM</h1>
+        <div class="muted" style="font-size:12px">Força. Rotina. Resultado.</div>
+      </div>
+    </div>
+
+    <nav class="nav">
+      <button id="nav-home" class="active" onclick="openSection('home')">Painel</button>
+      <button id="nav-register" onclick="openSection('register')">Cadastrar Aluno</button>
+      <button id="nav-workout" onclick="openSection('workout')">Criar Treino</button>
+      <button id="nav-equipamentos" onclick="openSection('equipamentos')">Equipamentos</button>
+      <button id="nav-admin" onclick="openSection('admin')">Área ADM</button>
+      <button onclick="logout()">Sair</button>
+    </nav>
+
+    <div class="footer-contact" style="margin-top: auto; padding-top: 70px; border-top: 1px solid rgba(255,255,255,0.03);">
+      <div style="font-weight:900; margin-bottom: 8px;">Contato</div>
+      <div class="muted" style="font-size:13px">Tel: (11) 99999-9999</div>
+      <div class="muted" style="font-size:13px">Email: contato.fitgym@gmail.com</div>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+    <div class="topbar">
+      <div class="search">
+      
+      </div>
+      <div class="user-controls">
+        <div class="muted">Gestor Logado</div>
+        <div class="badge">ADM</div>
+      </div>
+    </div>
+
+    <div class="grid">
+
+      <!-- ====================== HOME ======================= -->
+     <section class="card welcome" id="section-home">
+  <div>
+    <h2>Bem-vindo ao FITGYM</h2>
+    <p class="motivation">"Transforme o esforço de hoje na confiança de amanhã."</p>
+  </div>
+  <img src="https://images.pexels.com/photos/841130/pexels-photo-841130.jpeg" alt="Academia" style="width: 160px; height: 120px; border-radius: 8px; object-fit: cover;" />
+</section>
+      <!-- ESTATÍSTICAS -->
+      <aside class="card stats">
+        <div class="stat">
+          <div>
+            <div class="muted">Alunos cadastrados</div>
+            <strong id="total-alunos">0</strong>
+          </div>
+        </div>
+        <div class="stat">
+          <div>
+            <div class="muted">Treinos criados</div>
+            <strong id="total-treinos">0</strong>
+          </div>
+        </div>
+        <div class="stat">
+          <div>
+            <div class="muted">Equipamentos</div>
+            <strong id="total-equipamentos">0</strong>
+          </div>
+        </div>
+      </aside>
+
+      <!-- LISTA DE ALUNOS -->
+      <section class="card" id="section-home-list" style="grid-column:span 12">
+        <h3>Lista de Alunos</h3>
+        <div id="students-list" class="students-list">
+          <div class="loading">Carregando alunos...</div>
+        </div>
+      </section>
+
+      <!-- ====================== CADASTRO ALUNO ======================= -->
+      <section class="card" id="section-register" style="grid-column:span 8; display:none;">
+        <h3>Cadastro de Aluno</h3>
+        
+        <input id="r-name" placeholder="Nome completo" />
+        <input id="r-phone" placeholder="Telefone" />
+        <input id="r-email" type="email" placeholder="E-mail" />
+        <input id="r-pass" placeholder="Senha (6 dígitos)" maxlength="6" />
+        
+        <button class="btn" onclick="registerStudent()">Cadastrar Aluno</button>
+        
+        <div id="register-message"></div>
+      </section>
+
+      <!-- ====================== TREINOS ======================= -->
+      <section class="card" id="section-workout" style="grid-column:span 8; display:none;">
+        <h3>Criar Treino</h3>
+
+        <label>Aluno</label>
+        <select id="w-student">
+          <option value="">Carregando alunos...</option>
+        </select>
+
+        <label>Nome do treino</label>
+        <input id="w-name" placeholder="Ex: Treino A - Peito e Tríceps" />
+
+        <label>Selecione os exercícios</label>
+        <div id="exercise-list" class="exercise-box">
+          <div class="loading">Carregando exercícios...</div>
+        </div>
+
+        <button class="btn" onclick="createWorkout()">Salvar treino</button>
+
+        <h4 style="margin-top: 24px;">Treinos criados</h4>
+        <div id="workouts-list">
+          <div class="loading">Carregando treinos...</div>
+        </div>
+      </section>
+
+      <!-- ====================== EQUIPAMENTOS ======================= -->
+      <section class="card" id="section-equipamentos" style="grid-column:span 8; display:none;">
+        <h3>Gerenciar Equipamentos</h3>
+
+        <h4>Adicionar Equipamento</h4>
+        <input id="eq-nome" placeholder="Nome do equipamento" />
+        <select id="eq-status">
+          <option value="ativo">Ativo</option>
+          <option value="manutencao">Em Manutenção</option>
+          <option value="inativo">Inativo</option>
+        </select>
+        <input id="eq-local" placeholder="Localização na academia" />
+        <button class="btn" onclick="addEquipamento()">Adicionar Equipamento</button>
+
+        <h4 style="margin-top: 24px;">Lista de Equipamentos</h4>
+        <div id="equipamentos-list">
+          <div class="loading">Carregando equipamentos...</div>
+        </div>
+      </section>
+
+      <!-- ====================== ÁREA ADM ======================= -->
+      <section class="card" id="section-admin" style="grid-column:span 12; display:none;">
+        <h3>Área Administrativa</h3>
+        <div id="adm-students">
+          <div class="loading">Carregando dados administrativos...</div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
